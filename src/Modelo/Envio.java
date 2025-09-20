@@ -1,0 +1,42 @@
+package Modelo;
+public abstract class Envio {
+    protected String codigo;
+    protected String cliente;
+    protected double peso;
+    protected double distancia;
+
+    public Envio(String codigo, String cliente, double peso, double distancia) {
+        this.codigo = codigo;
+        this.cliente = cliente;
+        this.peso = peso;
+        this.distancia = distancia;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getCliente() {
+        return cliente;
+    }
+
+    public double getPeso() {
+        return peso;
+    }
+
+    public double getDistancia() {
+        return distancia;
+    }
+
+    // Método abstracto que cada subclase implementará
+    public abstract double calcularTarifa();
+
+    @Override
+    public String toString() {
+        return "Código: " + codigo +
+               ", Cliente: " + cliente +
+               ", Peso: " + peso + " Kg" +
+               ", Distancia: " + distancia + " Km" +
+               ", Tarifa: $" + calcularTarifa();
+    }
+}
